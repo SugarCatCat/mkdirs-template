@@ -41,7 +41,10 @@ export default async function RootLayout({ children }: RootLayoutProps) {
           fontBricolage.variable,
         )}
       >
+
+        {/* 认证系统: 通过SessionProvider集成了NextAuth.js认证功能 */}
         <SessionProvider session={session}>
+          {/* 主题管理: 使用ThemeProvider实现了深色/浅色主题切换 */}
           <ThemeProvider
             attribute="class"
             defaultTheme="system"
@@ -51,13 +54,18 @@ export default async function RootLayout({ children }: RootLayoutProps) {
             {children}
 
             {/* https://sonner.emilkowal.ski/toaster */}
+            {/* 通知: 使用Toaster组件显示通知消息 */}
             <Toaster richColors position="top-right" offset={64} />
 
+            {/* 指示器: 用于显示当前的Tailwind CSS主题, 仅在开发环境中显示 用于调试 */}
             <TailwindIndicator />
 
+            {/* 分析追踪: 包含了Analytics组件用于数据分析 */}
             <Analytics />
+
           </ThemeProvider>
         </SessionProvider>
+        
       </body>
     </html>
   );
