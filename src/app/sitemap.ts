@@ -81,6 +81,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // console.log(`sitemap, url:${site_url}/${route.url}`);
     sitemapList.push({
       url: `${site_url}/${route.url}`,
+      // Google 和其他搜索引擎在处理 sitemap 时期望 lastmod 字段使用 ISO 格式。格式如：2024-03-21T08:30:00.000Z
       lastModified: new Date(route.lastModified).toISOString(),
     });
   }

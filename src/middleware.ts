@@ -24,6 +24,11 @@ export default auth((req) => {
     new RegExp(`^${route}$`).test(nextUrl.pathname),
   );
   const isAuthRoute = authRoutes.includes(nextUrl.pathname);
+  
+
+  // 临时措施：将auth认证全部跳过，方便debug
+  // console.log("[middleware DEBUG] 跳过所有认证流程, 当前路径为 nextUrl.pathname:", nextUrl.pathname);
+  // return null;
 
   // do nothing if on api auth routes
   if (isApiAuthRoute) {

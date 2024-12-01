@@ -11,6 +11,10 @@ export type ServerActionResponse = {
 
 export async function publish(itemId: string): Promise<ServerActionResponse> {
   console.log("publish, itemId:", itemId);
+
+  // 测试代码
+  // return { status: "success", message: "Successfully published!" };
+
   try {
     const user = await currentUser();
     if (!user) {

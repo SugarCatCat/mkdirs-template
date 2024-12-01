@@ -1,7 +1,7 @@
 import { format, parseISO } from "date-fns";
 import { defineField } from "sanity";
 
-const user = {
+const   user = {
   name: "user",
   title: "User",
   type: "document",
