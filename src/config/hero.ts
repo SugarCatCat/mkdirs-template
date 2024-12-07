@@ -2,14 +2,14 @@ import type { HeroConfig } from "@/types";
 
 export const heroConfig: HeroConfig = {
   title: {
-    first: "The Ultimate",
-    second: "Directory Website Template",
+    first: "Discover best AI Tools & Products",
+    second: "Make Your Life Enjoyable!",
   },
   subtitle:
-    "This is a demo directory website built with Mkdirs, with which you can launch any trending and profitable directory website in minutes without hassle.",
+    "Explore the Best AI Tools & Products to enjoy your life on aitools.moe. Our curated collection helps you find the best tools for your needs.",
   label: {
-    text: "Introducing Mkdirs on",
-    href: "https://x.com/MkdirsHQ",
+    text: "Power By",
+    href: "https://x.com/_Albert_Bob",
     icon: "twitter",
   },
 };
