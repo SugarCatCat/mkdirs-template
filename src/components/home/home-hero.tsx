@@ -10,10 +10,13 @@ import ShaderBackground from "./shader-background"; // 添加导入
 export default function HomeHero() {
   const LabelIcon = Icons[heroConfig.label.icon];
   return (
-    <div className="flex flex-col items-center justify-center">
-      <ShaderBackground />
-      
-      <div className="max-w-5xl flex flex-col items-center text-center gap-12">
+    <div className="flex flex-col items-center justify-center relative">
+      {/* 修改 ShaderBackground 容器的定位 */}
+      <div className="absolute inset-0 w-full h-full">
+        <ShaderBackground />
+      </div>
+
+      <div className="max-w-5xl flex flex-col items-center text-center gap-12 ">
         {/* maybe font-sourceSans is better */}
         <h1 className="max-w-5xl font-bold text-balance text-3xl sm:text-4xl md:text-5xl">
           {heroConfig.title.first}{" "}

@@ -4,17 +4,11 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import fragmentShader from './shaders/fragment.glsl';
 
-
 export default function ShaderBackground() {
   const containerRef = useRef(null);
 
   useEffect(() => {
-    // extract "variation" parameter from the url
-    // const urlParams = new URLSearchParams(window.location.search);
     const variation = 0;
-
-    // add selected class to link based on variation parameter
-    // document.querySelector(`[data-var="${variation}"]`)?.classList.add('selected');
 
     // Scene setup
     const scene = new THREE.Scene();
@@ -22,24 +16,40 @@ export default function ShaderBackground() {
     const vMouseDamp = new THREE.Vector2();
     const vResolution = new THREE.Vector2();
 
-    // Viewport setup (updated on resize)
-    let w = window.innerWidth;
-    let h = window.innerHeight;
+    // Get container dimensions
+    const container = containerRef.current;
+    if (!container) return;
+
+    // Clear any existing canvas elements
+    while (container.firstChild) {
+      container.removeChild(container.firstChild);
+    }
+
+    let w = container.clientWidth;
+    let h = container.clientHeight;
 
     // Orthographic camera setup
     const aspect = w / h;
-    const camera = new THREE.OrthographicCamera(-aspect, aspect, 1, -1, 0.1, 1000);
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 1000);
 
-    const renderer = new THREE.WebGLRenderer();
-    containerRef.current.appendChild(renderer.domElement);
+    const renderer = new THREE.WebGLRenderer({
+      alpha: true,
+      antialias: true
+    });
+    container.appendChild(renderer.domElement);
 
-    const onPointerMove = (e) => { vMouse.set(e.pageX, e.pageY) }
-    document.addEventListener('mousemove', onPointerMove);
-    document.addEventListener('pointermove', onPointerMove);
-    document.body.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+    const onPointerMove = (e) => {
+      const rect = container.getBoundingClientRect();
+      vMouse.set(
+        e.clientX - rect.left,
+        e.clientY - rect.top
+      );
+    }
+    container.addEventListener('mousemove', onPointerMove);
+    container.addEventListener('pointermove', onPointerMove);
 
-    // Plane geometry covering the full viewport
-    const geo = new THREE.PlaneGeometry(1, 1);  // Scaled to cover full viewport
+    // Plane geometry covering the container
+    const geo = new THREE.PlaneGeometry(1, 1);
 
     // Shader material creation
     const mat = new THREE.ShaderMaterial({
@@ -49,7 +59,7 @@ export default function ShaderBackground() {
             gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
             v_texcoord = uv;
         }`,
-      fragmentShader, // most of the action happening in the fragment
+      fragmentShader,
       uniforms: {
         u_mouse: { value: vMouseDamp },
         u_resolution: { value: vResolution },
@@ -57,69 +67,84 @@ export default function ShaderBackground() {
       },
       defines: {
         VAR: variation
-      }
+      },
+      transparent: true
     });
 
     // Mesh creation
     const quad = new THREE.Mesh(geo, mat);
     scene.add(quad);
 
-    // Camera position and orientation
-    camera.position.z = 1;  // Set appropriately for orthographic
+    camera.position.z = 1;
 
-    // Animation loop to render
+    let animationFrameId;
     let time, lastTime = 0;
     const update = () => {
-      // calculate delta time
       time = performance.now() * 0.001;
       const dt = time - lastTime;
       lastTime = time;
 
-      // ease mouse motion with damping
       for (const k in vMouse) {
         if (k == 'x' || k == 'y') vMouseDamp[k] = THREE.MathUtils.damp(vMouseDamp[k], vMouse[k], 8, dt);
       }
 
-      // render scene
-      requestAnimationFrame(update);
+      animationFrameId = requestAnimationFrame(update);
       renderer.render(scene, camera);
     };
 
     const resize = () => {
-      w = window.innerWidth;
-      h = window.innerHeight;
-
+      w = container.clientWidth;
+      h = container.clientHeight;
+      
       const dpr = Math.min(window.devicePixelRatio, 2);
-
+      
       renderer.setSize(w, h);
       renderer.setPixelRatio(dpr);
-
-      camera.left = -w / 2;
-      camera.right = w / 2;
-      camera.top = h / 2;
-      camera.bottom = -h / 2;
+      
+      // 修改相机视口以保持宽高比
+      const aspect = w / h;
+      camera.left = -aspect;
+      camera.right = aspect;
+      camera.top = 1;
+      camera.bottom = -1;
       camera.updateProjectionMatrix();
-
-      quad.scale.set(w, h, 1);
+      
+      // 调整平面大小以匹配视口
+      quad.scale.set(2 * aspect, 2, 1);
       vResolution.set(w, h).multiplyScalar(dpr);
       mat.uniforms.u_pixelRatio.value = dpr;
     };
 
-    // Initial setup
     resize();
     update();
 
-    window.addEventListener('resize', resize);
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(container);
 
-    // Cleanup
     return () => {
-      window.removeEventListener('resize', resize);
-      document.removeEventListener('mousemove', onPointerMove);
-      document.removeEventListener('pointermove', onPointerMove);
-      document.body.removeEventListener('touchmove', function (e) { e.preventDefault(); });
+      resizeObserver.disconnect();
+      container.removeEventListener('mousemove', onPointerMove);
+      container.removeEventListener('pointermove', onPointerMove);
+      cancelAnimationFrame(animationFrameId);
       renderer.dispose();
+      renderer.forceContextLoss();
+      scene.clear();
+      geo.dispose();
+      mat.dispose();
+      if (container.contains(renderer.domElement)) {
+        container.removeChild(renderer.domElement);
+      }
     };
   }, []);
 
-  return <div ref={containerRef} className="fixed top-0 left-0 -z-10" />;
+  return (
+    <div 
+      ref={containerRef} 
+      style={{ 
+        pointerEvents: 'none',
+        width: '100%',
+        height: '100%'
+      }}
+    />
+  );
 }
