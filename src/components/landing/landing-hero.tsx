@@ -35,7 +35,6 @@ export default function LandingHero() {
         >
           <span className="mr-2">✨</span>
           <span>
-            /* 第一段后面强制插入一个空格 {" "} */
             {heroConfig.label.first}{" "}
             <span className="text-gradient_indigo-purple">
               {heroConfig.label.second}
