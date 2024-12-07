@@ -40,6 +40,17 @@ const nextConfig = {
             },
         ],
     },
+
+    // 引入着色器文件的支持
+    webpack: (config) => {
+        // Add support for GLSL shader files
+        config.module.rules.push({
+            test: /\.(glsl|vs|fs|vert|frag)$/,
+            type: 'asset/source',
+        });
+        
+        return config;
+    },
 };
 
 export default nextConfig;
