@@ -12,11 +12,18 @@ export default function LandingHero() {
       <div className="max-w-5xl flex flex-col items-center text-center gap-12">
         {/* maybe font-sourceSans is better */}
         <h1 className="max-w-5xl font-bold text-balance text-3xl sm:text-4xl md:text-5xl">
-          {heroConfig.title.first}{" "}
           <span className="text-gradient_indigo-purple font-bold">
-            {heroConfig.title.second}
+            {heroConfig.title.first}{" "}
           </span>
+          {heroConfig.title.second}
         </h1>
+
+        <p
+          className="max-w-4xl text-balance leading-normal text-muted-foreground sm:text-xl sm:leading-8"
+          style={{ animationDelay: "0.35s", animationFillMode: "forwards" }}
+        >
+          {heroConfig.subtitle}
+        </p>
 
         <Link
           href={heroConfig.label.href}
@@ -26,17 +33,16 @@ export default function LandingHero() {
             "px-4 rounded-full",
           )}
         >
-          <span className="mr-2">🎉</span>
-          <span>{heroConfig.label.text}</span>
+          <span className="mr-2">✨</span>
+          <span>
+            /* 第一段后面强制插入一个空格 {" "} */
+            {heroConfig.label.first}{" "}
+            <span className="text-gradient_indigo-purple">
+              {heroConfig.label.second}
+            </span>
+          </span>
           <LabelIcon className="size-4" />
         </Link>
-
-        <p
-          className="max-w-4xl text-balance leading-normal text-muted-foreground sm:text-xl sm:leading-8"
-          style={{ animationDelay: "0.35s", animationFillMode: "forwards" }}
-        >
-          {heroConfig.subtitle}
-        </p>
 
         <div className="w-full">
           <LandingSearchBox />

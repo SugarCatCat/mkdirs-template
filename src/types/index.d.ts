@@ -33,6 +33,7 @@ export type SiteConfig = {
   };
 };
 
+// HeroConfig landing页面的大标题配置。区分first、second是为了分段特效展示
 export type HeroConfig = {
   title: {
     first: string;
@@ -40,7 +41,8 @@ export type HeroConfig = {
   };
   subtitle: string;
   label: {
-    text: string;
+    first: string;
+    second: string;
     icon: keyof typeof Icons;
     href: string;
   };

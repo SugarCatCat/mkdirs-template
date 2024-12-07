@@ -10,19 +10,6 @@ export default function HomeHero() {
   return (
     <div className="flex flex-col items-center justify-center">
       <div className="max-w-5xl flex flex-col items-center text-center gap-12">
-        <Link
-          href={heroConfig.label.href}
-          target="_blank"
-          className={cn(
-            buttonVariants({ variant: "outline", size: "sm" }),
-            "px-4 rounded-full",
-          )}
-        >
-          <span className="mr-2">🎉</span>
-          <span>{heroConfig.label.text}</span>
-          <LabelIcon className="size-4" />
-        </Link>
-
         {/* maybe font-sourceSans is better */}
         <h1 className="max-w-5xl font-bold text-balance text-3xl sm:text-4xl md:text-5xl">
           {heroConfig.title.first}{" "}
@@ -37,6 +24,25 @@ export default function HomeHero() {
         >
           {heroConfig.subtitle}
         </p>
+
+        <Link
+          href={heroConfig.label.href}
+          target="_blank"
+          className={cn(
+            buttonVariants({ variant: "outline", size: "sm" }),
+            "px-4 rounded-full",
+          )}
+        >
+          <span className="mr-2">✨</span>
+          <span>
+            /* 第一段后面强制插入一个空格 {" "} */
+            {heroConfig.label.first}{" "}
+            <span className="text-gradient_indigo-purple">
+              {heroConfig.label.second}
+            </span>
+          </span>
+          <LabelIcon className="size-4" />
+        </Link>
 
         <div className="w-full">
           <HomeSearchBox urlPrefix="/" />
