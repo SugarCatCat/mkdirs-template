@@ -2,15 +2,15 @@ import type { HeroConfig } from "@/types";
 
 export const heroConfig: HeroConfig = {
   title: {
-    first: "Discover best AI Tools & Products",
-    second: "Make Your Life Enjoyable!",
+    first: "Find Awesome MCP Servers",
+    second: "Make Your Claude Great Again!",
   },
   subtitle:
-    "Explore the Best AI Tools & Products to enjoy your life on aitools.moe. Our curated collection helps you find the best tools for your needs.",
+    "Unlock the full potential of Claude with our handpicked MCP servers! Compare performance, features and reliability to find your perfect match. Join our growing community of Claude enthusiasts today!",
   label: {
-    first: "Sponsored by",
-    second: "HildaM",
-    href: "https://x.com/_Albert_Bob",
-    icon: "twitter",
+    first: "Auto Collected By Intelligent",
+    second: "Claude MCP Servers",
+    href: "https://www.anthropic.com/news/model-context-protocol",
+    icon: "search",
   },
 };
