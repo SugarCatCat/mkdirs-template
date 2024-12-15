@@ -19,16 +19,15 @@ export default auth((req) => {
   const isLoggedIn = !!req.auth;
 
   const isApiAuthRoute = nextUrl.pathname.startsWith(apiAuthPrefix);
-  // const isPublicRoute = publicRoutes.includes(nextUrl.pathname);
+  // const isPublicRoute = publicRoutes.includes(nextUrl.pathname); // 不能用这个，因为publicRoutes是静态的，而nextUrl.pathname是动态的
+
+  // 检查是否是公共路由
   const isPublicRoute = publicRoutes.some((route) =>
     new RegExp(`^${route}$`).test(nextUrl.pathname),
   );
-  const isAuthRoute = authRoutes.includes(nextUrl.pathname);
-  
 
-  // 临时措施：将auth认证全部跳过，方便debug
-  // console.log("[middleware DEBUG] 跳过所有认证流程, 当前路径为 nextUrl.pathname:", nextUrl.pathname);
-  // return null;
+  // auth路由不需要像publicRoutes那样动态检查，因为authRoutes是静态的
+  const isAuthRoute = authRoutes.includes(nextUrl.pathname);
 
   // do nothing if on api auth routes
   if (isApiAuthRoute) {
@@ -52,6 +51,7 @@ export default auth((req) => {
       callbackUrl += nextUrl.search;
     }
 
+    // encodeURIComponent() 是一个 JavaScript 全局函数，它的主要作用是将 URL 中的特殊字符进行编码，使其可以安全地作为 URL 参数传递。
     const encodedCallbackUrl = encodeURIComponent(callbackUrl);
 
     return Response.redirect(
